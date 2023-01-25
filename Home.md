@@ -33,6 +33,7 @@ You can also see the Vignette by clicking on link located in the right hand side
 
 2- On December 7th we have release a version 2.1.1 to be able to include an region "with no modern species" into the analysis. Additionally, LEMAD can take a tailored matrix to define what dispersal/extirpation events can take place. Vignette is updated. 
 
+3- On January 25th: user can choose between simplex and subplex routines to maximize the likelihood.
 ### Cite
 
 When using lemad, please cite:
