@@ -29,11 +29,13 @@ browseVignettes("lemad")
 You can also see the Vignette by clicking on link located in the right hand side of this wiki page.
 ### News
 
-1- On November 8th we have released a version 2.1.0 where c++ code (from Thijs Janzen, University of Groningen) is used to reduce computation time. It is a shame that we could not include this nice feature at the time of publishing the paper three months ago. In the paper we mentioned that a 66-species tree and 3 areas (which means it is total of 7 areas because all combinations) takes 10 minutes to complete analysis. With this c++ improvement, that time is shorted. It now takes 5 seconds.
+1- On November 8th 2022 we have released a version 2.1.0 where c++ code (from Thijs Janzen, University of Groningen) is used to reduce computation time. It is a shame that we could not include this nice feature at the time of publishing the paper three months ago. In the paper we mentioned that a 66-species tree and 3 areas (which means it is total of 7 areas because all combinations) takes 10 minutes to complete analysis. With this c++ improvement, that time is shorted. It now takes 5 seconds.
 
-2- On December 7th we have release a version 2.1.1 to be able to include an region "with no modern species" into the analysis. Additionally, LEMAD can take a tailored matrix to define what dispersal/extirpation events can take place. Vignette is updated. 
+2- On December 7th 2022 we have release a version 2.1.1 to be able to include an region "with no modern species" into the analysis. Additionally, LEMAD can take a tailored matrix to define what dispersal/extirpation events can take place. Vignette is updated. 
 
-3- On January 25th: user can choose between simplex and subplex routines to maximize the likelihood.
+3- On January 25th 2023: user can choose between simplex and subplex routines to maximize the likelihood.
+
+4.- On August 4th 2023: lemad alphabetically sorts the areas
 ### Cite
 
 When using lemad, please cite:
