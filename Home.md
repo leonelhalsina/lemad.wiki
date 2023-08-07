@@ -47,4 +47,5 @@ Herrera-Alsina L, Algar A. C., Lancaster L.T., Ornelas J. F., Bocedi G, Papadopu
 
 ### Some published papers that show a cool application of lemad R package:
 
-- Reconstructing ancient dispersal through Antarctica: A case study of stream-inhabiting beetles.https://doi.org/10.1111/jbi.14702
+- Reconstructing ancient dispersal through Antarctica: A case study of stream-inhabiting beetles: 
+https://doi.org/10.1111/jbi.14702
