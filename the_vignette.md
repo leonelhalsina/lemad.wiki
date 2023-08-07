@@ -1,3 +1,14 @@
+---
+title: "Using LEMAD"
+author: "Leonel Herrera-Alsina"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using LEMAD}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
 ## Introduction
 
 Our Lineage Extinction Model of Ancestral Distribution (LEMAD) computes the likelihood of the modern distribution of species (given the parameters of the model) where lineage extinction is a fundamental part of the calculation. LEMAD generalizes the likelihood described in GeoSSE for any number of areas and under several sets of geographic assumptions that facilitate its use in Ancestral Distribution Estimation (ADE). In LEMAD, the species’ geographic distribution changes over time in a similar manner as an evolving discrete trait does in SSE models. Lineages expand and contract their geographic distribution by colonising new regions and going locally extinct from others; these processes take place along the branches of the phylogenetic tree. LEMAD assumes that rates of speciation and extinction are constant across regions. DIVA and DEC are popular methods for ADE and they differ in the set of geographic assumptions (see below); in a LEMAD framework, we can use both DIVA and DEC sets of assumptions (we call them DIVAevents and DECevents). DIVAevents assumes that widespread species can split their ranges (vicariance) in any combination regardless the number of areas where daughter lineages inhabit (e.g., a species presents in region A, B, C and D can split in AB-CD or A-BCD; widespread vicariance sensu Matzke 2013) while DECevents assumes that one of the daughter lineages will be present at a single region (e.g., ABCD species splits in A-BCD or B-ACD; narrow vicariance). For in-situ speciation and in contrast with DIVAevents, DECevents allows that widespread species have a given population diverging from the rest, becoming a different species which coexists with the parental lineage e.g., ABCD species produces ABCD and the new species is restricted to A (in-situ subset hereafter; sympatry subset sensu Matzke 2013). 
@@ -7,6 +18,7 @@ It could be convenient to remove all the objects in memory and then load LEMAD:
 rm(list = ls())
 library(DDD)
 library(lemad)
+library(phytools)
 ```
 Similar to the DIVA, DEC, BioGeoBears,LEMAD uses two input files: 1) a rooted, ultrametric tree in nexus format (for conversion of other formats to nexus, we refer to the documentation in package 'ape') and 2) a data file with geographic information. This file will have two columns, the first containing taxa names (which should match the names in the phylogeny) and the second a  code for the region where each species inhabits (usually A,B,C, etc., but notice that 'NA' is a valid code too, if you are not sure about the distribution of that species). A comma-separated value file (.csv) generated in MsExcel works particularly well. The *.csv file can be loaded into R using the read.csv() function. In this vignette, we are loading R objects (using the function data()) instead of nexus trees or csv files as it was better to handle when building this vignette document. But, we provide a line commented out on how to the file uploading should be done:
 ```{r}
@@ -27,7 +39,9 @@ rownames(amazilia_distribution) <- amazilia_distribution$species
 geiger:::name.check(amazilia_tree, amazilia_distribution, data.names=NULL)
 amazilia_distribution$region <- toupper(amazilia_distribution$region)
 amazilia_distribution <- amazilia_distribution[order(match(amazilia_distribution$species,amazilia_tree$tip.label)),]
+
 (amazilia_distribution$species) == (amazilia_tree$tip.label)
+
 ```
 The last line should produce a vector of only TRUE which confirms our phylogenic tree and species distribution object match each other. 
 Now that our phylogenetic tree and species distribution are working fine, we declare these variables for simplicity:
@@ -92,6 +106,7 @@ There are cases where the user wishes to define his/her own matrix of dispersal 
 
 ```{r}
 object_a <- prepare_full_lambdas_vicariance(all_areas,num_max_multiregion,1,2,DEC_events)
+
 my_dispersal_extirpationMatrix <- lemad_prepare_q_matrix(
   object_a$all_area_combination,object_a$matrices_names,4,4)
 my_dispersal_extirpationMatrix
@@ -137,6 +152,7 @@ output_vig <- lemad_analysis(
  initial_lambda = initial_lambda,
  initial_disperextirpation = initial_disperextirpation,
  optimizer = optimizer)
+
 ```
 This vignette runs the analysis itself. You will see all the loglik values that are tried out during the optimization.That is what you normally see in your console when running an analysis. I will now show what the output is like.
 ```{r}
@@ -153,4 +169,22 @@ output$ancestral_states will provide the probability of each ancestor (internal 
 ```{r}
 head(output_vig$ancestral_states)
 ```
-Those are the probabilities for the internal nodes 67, 68 up to 72. Now, one can use a function to plot those values into our phylogenetic tree (function not provided in LEMAD yet, but soon ).
+Those are the probabilities for the internal nodes 67, 68 up to 72. Now, one can use a function to plot those values into our phylogenetic tree.
+Lemad provides a function to plot your results. It is by no means intended to be the ultimate plotting function, but it is useful to see right away what our results look like. In LEMAD, we use output_vig$ancestral_states for this. This object is a table where the rownames are the id for the nodes in our tree. In columns, it is shown the probability of each one being at each region in our system. We cab see that, for node with ID 67, the probability of being in area A is 0.268, being at B is 0.284 and so forth. Because sometimes the nodes in a tree are labelled in an unconventional way, I recommend to first plot our tree and see the node ID:
+```{r}
+plot.phylo(phylotree_recons,show.tip.label=F)
+nodelabels()
+```
+We can now see that the id for the root node is 67, which matches the first row in our output_vig$ancestral_states, so we can carry on. The plotting function will take the same objects that the ones used for the main analysis. We just need to add the colors we choose. The order of the colors should be in the order we have the all_areas vector.
+```{r}
+colors_for_pie <-  c("blue","red","green")
+probabilities_at_node <- output_vig$ancestral_states
+plot_biogeo_reconst(probabilities_at_node,
+                     num_max_multiregion,           
+                                all_areas,
+                                phylotree_recons,
+                                species_presence,
+                                colors_for_pie)
+```
+Note that when ancestors are reconstructed to be present in one area, the node will be plotted in a solid color matching "colors_for_pie".However, when the ancestor is reconstructed to have had a multi-area distribution, the node will like like a pie chart. If two colors are shown, it means that the ancestor was present in BOTH areas, NOT that there was the same probability of being present in either area.
+
