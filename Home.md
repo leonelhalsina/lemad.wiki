@@ -36,8 +36,15 @@ You can also see the Vignette by clicking on link located in the right hand side
 3- On January 25th 2023: user can choose between simplex and subplex routines to maximize the likelihood.
 
 4.- On August 4th 2023: lemad alphabetically sorts the areas
+
+5.- On August 7th 2023: lemad offers a function to plot the output.
+
 ### Cite
 
 When using lemad, please cite:
 
 Herrera-Alsina L, Algar A. C., Lancaster L.T., Ornelas J. F., Bocedi G, Papadopulos A. S. T., Gubry-Rangin C., Osborne O. G., Mynard P., Sudiana I. M., P Lupiyaningdyah P., Juliandi B. & Travis J.M.J. (2022). The Missing Link in Biogeographic Reconstruction: Accounting for Lineage Extinction Rewrites History. Journal of Biogeography https://doi.org/10.1111/jbi.14489
+
+### Some published papers that show a cool application of lemad R package:
+
+- Reconstructing ancient dispersal through Antarctica: A case study of stream-inhabiting beetles.https://doi.org/10.1111/jbi.14702
